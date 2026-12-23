@@ -82,3 +82,5 @@ def cancel(booking_id: int):
         {"booking": updated.to_dict(include_customer=is_admin)},
         message="Booking cancelled successfully.",
     )
+
+# Backend PR check #18
