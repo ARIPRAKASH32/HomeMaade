@@ -58,3 +58,5 @@ class User(db.Model):
                 }
             )
         return data
+
+# Backend module check #11
