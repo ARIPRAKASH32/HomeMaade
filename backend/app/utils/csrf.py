@@ -41,3 +41,5 @@ def validate_csrf_request() -> bool:
     if not provided:
         return False
     return hmac.compare_digest(expected, provided)
+
+# Backend PR check #26
