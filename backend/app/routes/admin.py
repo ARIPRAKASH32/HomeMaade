@@ -75,3 +75,5 @@ def change_booking_status(booking_id: int):
         {"booking": updated.to_dict(include_customer=True)},
         message=f"Booking status updated to {updated.status}.",
     )
+
+# Backend PR check #20
