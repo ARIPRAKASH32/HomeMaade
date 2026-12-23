@@ -21,3 +21,5 @@ def customer_dashboard():
 @admin_required
 def admin_dashboard():
     return success_response(get_admin_dashboard())
+
+# Backend PR check #19
