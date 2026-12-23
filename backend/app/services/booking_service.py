@@ -99,3 +99,5 @@ def update_booking_status(booking: Booking, next_status_raw: Any) -> Booking:
     booking.updated_at = datetime.now(timezone.utc)
     db.session.commit()
     return booking
+
+# Backend PR check #22
