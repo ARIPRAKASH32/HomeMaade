@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — HomeMaade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../static/css/styles.css" rel="stylesheet">
+</head>
+<body data-access="guest-only">
+  <div class="hm-auth-page">
+    <div class="hm-auth-main">
+      <div class="d-flex align-items-center justify-content-between">
+        <a class="hm-brand" href="index.html">
+          <svg class="hm-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#2B5B44"/>
+            <path d="M7.5 16.2L16 9l8.5 7.2" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.5 15.6V23h11v-7.4" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14.2 23v-4.2a1.8 1.8 0 0 1 3.6 0V23" stroke="#FAF8F5" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>HomeMaade</span>
+        </a>
+        <a href="index.html" class="btn btn-sm btn-hm-ghost">
+          <i class="bi bi-arrow-left"></i><span>Back to home</span>
+        </a>
+      </div>
+
+      <div class="hm-auth-form-wrap hm-enter">
+        <h1 class="hm-page-title mb-2">Sign in to HomeMaade</h1>
+        <p class="mb-4">Manage household bookings, saved addresses, and visit updates.</p>
+
+        <div id="loginAlert" class="alert alert-danger d-none py-2 px-3" role="alert" style="font-size:14px;"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="loginEmail" name="email" autocomplete="email" placeholder="priya.nair@example.com" required>
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="loginPassword" class="form-label mb-0">Password</label>
+              <a href="#" class="text-decoration-none" style="font-size:13px;" onclick="HomeMaadeUI.toast('Password reset links are sent once email service is enabled.', 'info'); return false;">Forgot password?</a>
+            </div>
+            <div class="input-group">
+              <input type="password" class="form-control" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button class="btn btn-hm-outline js-toggle-password" type="button" data-target="loginPassword" aria-label="Show password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="rememberMe" checked>
+            <label class="form-check-label" for="rememberMe" style="font-size:14px;color:var(--hm-text-secondary);">Keep me signed in on this device</label>
+          </div>
+
+          <button type="submit" class="btn btn-hm-primary w-100 btn-lg" id="loginSubmitBtn">Sign in</button>
+        </form>
+
+        <div class="mt-4 pt-3 border-top">
+          <div style="font-size:12px;color:var(--hm-text-muted);" class="mb-2">Quick demo access (frontend prototype only)</div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-hm-outline js-fill-demo" data-email="priya.nair@example.com" data-password="password123">Customer demo</button>
+            <button type="button" class="btn btn-sm btn-hm-outline js-fill-demo" data-email="admin@homemaade.example" data-password="password123">Admin demo</button>
+          </div>
+        </div>
+
+        <p class="mt-4 mb-0 text-center" style="font-size:14px;">
+          New to HomeMaade? <a href="register.html" class="fw-medium text-decoration-none">Create an account</a>
+        </p>
+      </div>
+
+      <div style="font-size:12px;color:var(--hm-text-muted);">© <span id="hmYear">2026</span> HomeMaade</div>
+    </div>
+
+    <aside class="hm-auth-aside" aria-hidden="true">
+      <img src="../static/images/auth-entryway.jpg" alt="" class="hm-auth-aside-img">
+      <div class="hm-auth-aside-scrim"></div>
+      <div class="hm-auth-aside-content">
+        <h2>Calm, dependable support right at your doorstep</h2>
+        <p>Track every cleaning, cooking, childcare, and elderly care request with verified helper details and clear timelines.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/js/config.js"></script>
+  <script src="../static/js/data.js"></script>
+  <script src="../static/js/api.js"></script>
+  <script src="../static/js/validators.js"></script>
+  <script src="../static/js/ui.js"></script>
+  <script src="../static/js/pages/auth.js"></script>
+</body>
+</html>
