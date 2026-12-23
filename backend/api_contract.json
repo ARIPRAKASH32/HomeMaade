@@ -1,0 +1,38 @@
+{
+  "service": "HomeMaade API Contract",
+  "version": "1.0.0",
+  "basePath": "/api",
+  "csrfHeader": "X-CSRFToken",
+  "endpoints": [
+    { "method": "POST", "path": "/auth/login", "access": "public", "body": ["email", "password", "remember"] },
+    { "method": "POST", "path": "/auth/register", "access": "public", "body": ["name", "email", "phone", "city", "address", "password"] },
+    { "method": "POST", "path": "/auth/logout", "access": "authenticated" },
+    { "method": "GET", "path": "/auth/session", "access": "public" },
+
+    { "method": "GET", "path": "/categories", "access": "public" },
+    { "method": "GET", "path": "/services", "access": "public", "query": ["category", "q", "sort", "featured", "includeInactive"] },
+    { "method": "GET", "path": "/services/<id_or_slug>", "access": "public" },
+    { "method": "POST", "path": "/services", "access": "admin", "body": ["name", "category", "price", "unit", "defaultDuration", "availability", "shortDescription", "requiresVerification", "active"] },
+    { "method": "PATCH", "path": "/services/<id>", "access": "admin" },
+    { "method": "DELETE", "path": "/services/<id>", "access": "admin" },
+
+    { "method": "GET", "path": "/dashboard/summary", "access": "customer" },
+
+    { "method": "GET", "path": "/bookings", "access": "customer_or_admin", "query": ["status", "category", "q", "all"] },
+    { "method": "GET", "path": "/bookings/<id>", "access": "owner_or_admin" },
+    { "method": "POST", "path": "/bookings", "access": "customer", "body": ["serviceId", "customerName", "phone", "date", "time", "duration", "address", "instructions", "careRequirements", "careAcknowledgement"] },
+    { "method": "POST", "path": "/bookings/<id>/cancel", "access": "owner_or_admin", "body": ["reason"] },
+    { "method": "PATCH", "path": "/bookings/<id>/status", "access": "admin", "body": ["status", "note", "assignedHelper"] },
+
+    { "method": "GET", "path": "/profile", "access": "customer" },
+    { "method": "PATCH", "path": "/profile", "access": "customer" },
+    { "method": "POST", "path": "/profile/password", "access": "customer", "body": ["currentPassword", "newPassword"] },
+    { "method": "POST", "path": "/profile/addresses", "access": "customer" },
+    { "method": "PATCH", "path": "/profile/addresses/<id>", "access": "customer" },
+    { "method": "DELETE", "path": "/profile/addresses/<id>", "access": "customer" },
+    { "method": "POST", "path": "/profile/addresses/<id>/default", "access": "customer" },
+
+    { "method": "GET", "path": "/admin/overview", "access": "admin" },
+    { "method": "GET", "path": "/admin/customers", "access": "admin", "query": ["q"] }
+  ]
+}

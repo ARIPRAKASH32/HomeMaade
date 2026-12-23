@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard — HomeMaade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../static/css/styles.css" rel="stylesheet">
+  <script>document.documentElement.classList.add('hm-auth-checking');</script>
+</head>
+<body data-access="customer">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="hm-navbar">
+    <nav class="navbar navbar-expand-lg p-0" aria-label="Primary navigation">
+      <div class="container">
+        <a class="hm-brand" href="index.html">
+          <svg class="hm-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#427A5F"/>
+            <path d="M7.5 16.2L16 9l8.5 7.2" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.5 15.6V23h11v-7.4" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14.2 23v-4.2a1.8 1.8 0 0 1 3.6 0V23" stroke="#FAF8F5" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>HomeMaade</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hmNavMenu" aria-controls="hmNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="hmNavMenu">
+          <ul class="navbar-nav mx-lg-auto my-3 my-lg-0 gap-lg-1" id="hmNavLinks"></ul>
+          <div class="d-flex align-items-center gap-2" id="hmNavAuth"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hm-page-header">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+          <div>
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+              </ol>
+            </nav>
+            <h1 class="hm-page-title" id="dashboardTitle">Customer dashboard</h1>
+            <p class="mb-0" id="dashboardSubtitle">Overview of your household service requests</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="bookings.html" class="btn btn-hm-outline">View all bookings</a>
+            <a href="services.html" class="btn btn-hm-primary">
+              <i class="bi bi-plus-lg"></i><span>New booking</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-4 py-md-5">
+      <div class="container hm-enter">
+        <div id="dashboardErrorWrap" class="mb-4"></div>
+
+        <!-- KPI Figures -->
+        <div class="row g-3 g-md-4 mb-4" id="dashboardKpis">
+          <div class="col-6 col-lg-3"><div class="hm-stat-card"><div class="hm-skeleton mb-2" style="height:14px;width:55%;"></div><div class="hm-skeleton mb-2" style="height:34px;width:35%;"></div><div class="hm-skeleton" style="height:12px;width:65%;"></div></div></div>
+          <div class="col-6 col-lg-3"><div class="hm-stat-card"><div class="hm-skeleton mb-2" style="height:14px;width:55%;"></div><div class="hm-skeleton mb-2" style="height:34px;width:35%;"></div><div class="hm-skeleton" style="height:12px;width:65%;"></div></div></div>
+          <div class="col-6 col-lg-3"><div class="hm-stat-card"><div class="hm-skeleton mb-2" style="height:14px;width:55%;"></div><div class="hm-skeleton mb-2" style="height:34px;width:35%;"></div><div class="hm-skeleton" style="height:12px;width:65%;"></div></div></div>
+          <div class="col-6 col-lg-3"><div class="hm-stat-card"><div class="hm-skeleton mb-2" style="height:14px;width:55%;"></div><div class="hm-skeleton mb-2" style="height:34px;width:35%;"></div><div class="hm-skeleton" style="height:12px;width:65%;"></div></div></div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Upcoming Bookings -->
+          <div class="col-xl-8">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h2 class="h4 mb-0">Upcoming bookings</h2>
+              <a href="bookings.html" class="text-decoration-none fw-medium" style="font-size:14px;">See all <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div id="upcomingBookingsWrap">
+              <div class="hm-table-wrap">
+                <div class="table-responsive">
+                  <table class="table hm-table">
+                    <thead>
+                      <tr>
+                        <th>Booking ID</th>
+                        <th>Service</th>
+                        <th>Date &amp; time</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="upcomingBookingsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="hm-notice hm-notice--sage mt-4">
+              <i class="bi bi-shield-check"></i>
+              <div>
+                <strong>Childcare &amp; elderly care reminder.</strong>
+                Requests in care categories remain Pending until our coordinator finishes verification. HomeMaade helpers provide non-medical household assistance only.
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Service Booking & Default Address -->
+          <div class="col-xl-4">
+            <div class="mb-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h2 class="h4 mb-0">Quick booking</h2>
+                <a href="services.html" class="text-decoration-none" style="font-size:13px;">All services</a>
+              </div>
+              <div class="d-flex flex-column gap-2" id="quickBookingServices">
+                <div class="hm-skeleton" style="height:80px;"></div>
+                <div class="hm-skeleton" style="height:80px;"></div>
+                <div class="hm-skeleton" style="height:80px;"></div>
+              </div>
+            </div>
+
+            <div class="hm-card hm-card--compact">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h3 class="h6 mb-0">Default service address</h3>
+                <a href="profile.html" class="text-decoration-none" style="font-size:13px;">Manage</a>
+              </div>
+              <div id="dashboardDefaultAddress">
+                <div class="hm-skeleton" style="height:44px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hm-footer">
+    <div class="container">
+      <div class="hm-footer-bottom mt-0 pt-0 border-0 d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span id="hmYear">2026</span> HomeMaade.</span>
+        <span>Support: +91 80 4120 8900 · care@homemaade.example</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/js/config.js"></script>
+  <script src="../static/js/data.js"></script>
+  <script src="../static/js/api.js"></script>
+  <script src="../static/js/ui.js"></script>
+  <script src="../static/js/pages/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeMaade — Home Assistance and Household Service Booking Platform</title>
+  <meta name="description" content="Trusted household assistance for home cleaning, cooking, childcare, and elderly care. Browse services, request bookings, and track status in one calm place.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../static/css/styles.css" rel="stylesheet">
+</head>
+<body data-access="public">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Shared Customer Navigation -->
+  <header class="hm-navbar">
+    <nav class="navbar navbar-expand-lg p-0" aria-label="Primary navigation">
+      <div class="container">
+        <a class="hm-brand" href="index.html">
+          <svg class="hm-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#427A5F"/>
+            <path d="M7.5 16.2L16 9l8.5 7.2" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.5 15.6V23h11v-7.4" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14.2 23v-4.2a1.8 1.8 0 0 1 3.6 0V23" stroke="#FAF8F5" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>HomeMaade</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hmNavMenu" aria-controls="hmNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="hmNavMenu">
+          <ul class="navbar-nav mx-lg-auto my-3 my-lg-0 gap-lg-1" id="hmNavLinks">
+            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#how-it-works">How it works</a></li>
+            <li class="nav-item"><a class="nav-link" href="#safety">Safety</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2" id="hmNavAuth">
+            <a href="login.html" class="btn btn-hm-ghost">Log in</a>
+            <a href="register.html" class="btn btn-hm-primary">Create account</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hm-hero">
+      <div class="container">
+        <div class="row align-items-center g-5 hm-enter">
+          <div class="col-lg-6">
+            <div class="hm-eyebrow">Home assistance, arranged calmly</div>
+            <h1 class="hm-hero-title">Reliable household help for the days that ask more of you</h1>
+            <p class="hm-hero-lead">HomeMaade helps families request and manage trusted assistance across home cleaning, cooking, childcare, and elderly care — with clear schedules, transparent rates, and live booking status.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="services.html" class="btn btn-hm-primary btn-lg">
+                <span>Browse services</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+              <a href="#how-it-works" class="btn btn-hm-outline btn-lg">How booking works</a>
+            </div>
+            <div class="hm-hero-meta">
+              <div class="hm-hero-meta-item">
+                <i class="bi bi-shield-check"></i>
+                <span>ID-verified household helpers</span>
+              </div>
+              <div class="hm-hero-meta-item">
+                <i class="bi bi-calendar2-check"></i>
+                <span>Flexible morning and evening slots</span>
+              </div>
+              <div class="hm-hero-meta-item">
+                <i class="bi bi-telephone"></i>
+                <span>Human review for care requests</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="hm-hero-media">
+              <img src="../static/images/hero-home.jpg" alt="Sunlit, tidy modern family living and dining room with oak table and olive branches">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Four Core Service Categories -->
+    <section class="hm-section hm-section--white" id="services">
+      <div class="container">
+        <div class="row align-items-end justify-content-between g-3 mb-5">
+          <div class="col-lg-7">
+            <div class="hm-eyebrow">Household categories</div>
+            <h2 class="display-6 mb-2">Four essentials for everyday home life</h2>
+            <p class="mb-0" style="max-width:56ch;">Choose a specific room, meal routine, or support request. Every visit is logged with clear instructions and a trackable booking ID.</p>
+          </div>
+          <div class="col-lg-auto">
+            <a href="services.html" class="btn btn-hm-outline">
+              <span>View all 13 services</span>
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- 1. Home Cleaning -->
+          <div class="col-md-6">
+            <article class="hm-category-card">
+              <div class="hm-category-media">
+                <img src="../static/images/service-cleaning.jpg" alt="Freshly wiped light oak kitchen counter with folded cream linen cloth and glass spray bottle" loading="lazy">
+              </div>
+              <div class="hm-category-body">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <h3 class="h4 mb-0">Home Cleaning</h3>
+                  <span class="hm-cat-tag hm-num">From ₹450/hr</span>
+                </div>
+                <p class="mb-0" style="font-size:14px;">Routine upkeep and focused cleaning for living spaces, kitchens, and bathrooms.</p>
+                <ul class="hm-category-list">
+                  <li><i class="bi bi-check2"></i>Room cleaning</li>
+                  <li><i class="bi bi-check2"></i>Kitchen cleaning</li>
+                  <li><i class="bi bi-check2"></i>Bathroom cleaning</li>
+                  <li><i class="bi bi-check2"></i>General home cleaning</li>
+                </ul>
+                <div class="mt-auto">
+                  <a href="services.html?category=cleaning" class="btn btn-hm-soft w-100">
+                    <span>Explore cleaning services</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 2. Cooking Assistance -->
+          <div class="col-md-6">
+            <article class="hm-category-card">
+              <div class="hm-category-media">
+                <img src="../static/images/service-cooking.jpg" alt="Hands wearing oatmeal linen apron chopping fresh vegetables beside ceramic bowls on a sunlit walnut board" loading="lazy">
+              </div>
+              <div class="hm-category-body">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <h3 class="h4 mb-0">Cooking Assistance</h3>
+                  <span class="hm-cat-tag hm-num">From ₹380/session</span>
+                </div>
+                <p class="mb-0" style="font-size:14px;">Home-style meals, organised vegetable prep, and extra hands in your own kitchen.</p>
+                <ul class="hm-category-list">
+                  <li><i class="bi bi-check2"></i>Meal preparation</li>
+                  <li><i class="bi bi-check2"></i>Daily cooking assistance</li>
+                  <li><i class="bi bi-check2"></i>Kitchen assistance</li>
+                </ul>
+                <div class="mt-auto">
+                  <a href="services.html?category=cooking" class="btn btn-hm-soft w-100">
+                    <span>Explore cooking services</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 3. Childcare Assistance -->
+          <div class="col-md-6">
+            <article class="hm-category-card">
+              <div class="hm-category-media">
+                <img src="../static/images/service-childcare.jpg" alt="Adult and child hands stacking natural wooden blocks on a warm woven rug" loading="lazy">
+              </div>
+              <div class="hm-category-body">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <h3 class="h4 mb-0">Childcare Assistance</h3>
+                  <span class="hm-notice-inline"><i class="bi bi-shield-check"></i>Verification required</span>
+                </div>
+                <p class="mb-0" style="font-size:14px;">Non-medical home supervision and daily play support following your family guidelines.</p>
+                <ul class="hm-category-list">
+                  <li><i class="bi bi-check2"></i>General childcare requests</li>
+                  <li><i class="bi bi-check2"></i>Supervision assistance</li>
+                  <li><i class="bi bi-check2"></i>Customer-provided requirements</li>
+                </ul>
+                <p class="mb-3" style="font-size:12px;color:var(--hm-text-muted);">Requires identity verification and pre-visit review. Non-medical support only; not a substitute for professional medical care.</p>
+                <div class="mt-auto">
+                  <a href="services.html?category=childcare" class="btn btn-hm-soft w-100">
+                    <span>Explore childcare requests</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4. Elderly Care Assistance -->
+          <div class="col-md-6">
+            <article class="hm-category-card">
+              <div class="hm-category-media">
+                <img src="../static/images/service-elderly.jpg" alt="Caregiver hands pouring warm herbal tea beside an older adult's hands at a sunlit oak table" loading="lazy">
+              </div>
+              <div class="hm-category-body">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <h3 class="h4 mb-0">Elderly Care Assistance</h3>
+                  <span class="hm-notice-inline"><i class="bi bi-shield-check"></i>Verification required</span>
+                </div>
+                <p class="mb-0" style="font-size:14px;">Respectful daily household help, unhurried companionship, and warm support at home.</p>
+                <ul class="hm-category-list">
+                  <li><i class="bi bi-check2"></i>Daily assistance</li>
+                  <li><i class="bi bi-check2"></i>Companionship</li>
+                  <li><i class="bi bi-check2"></i>Basic household support</li>
+                </ul>
+                <p class="mb-3" style="font-size:12px;color:var(--hm-text-muted);">Requires enhanced verification and family briefing. Non-medical support only; not a substitute for nursing or medical care.</p>
+                <div class="mt-auto">
+                  <a href="services.html?category=elderly" class="btn btn-hm-soft w-100">
+                    <span>Explore elderly care</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="hm-section" id="how-it-works">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-6">
+            <div class="hm-eyebrow">How it works</div>
+            <h2 class="display-6 mb-2">From request to confirmed visit in four steps</h2>
+            <p class="mb-0">No back-and-forth messaging threads. Keep your instructions, dates, and helper details organised in one record.</p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="hm-card h-100">
+              <div class="hm-step-number">01</div>
+              <h3 class="h5 mb-2" style="font-family:var(--hm-font-sans);font-weight:600;">Choose a service</h3>
+              <p class="mb-0" style="font-size:14px;">Browse cleaning, cooking, childcare, or elderly care and review what is included before requesting.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="hm-card h-100">
+              <div class="hm-step-number">02</div>
+              <h3 class="h5 mb-2" style="font-family:var(--hm-font-sans);font-weight:600;">Share schedule &amp; notes</h3>
+              <p class="mb-0" style="font-size:14px;">Select your date, preferred time, duration, saved address, and any dietary or household instructions.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="hm-card h-100">
+              <div class="hm-step-number">03</div>
+              <h3 class="h5 mb-2" style="font-family:var(--hm-font-sans);font-weight:600;">Verification &amp; confirmation</h3>
+              <p class="mb-0" style="font-size:14px;">Standard slots confirm promptly. Childcare and elderly care requests include a coordinator verification call.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="hm-card h-100">
+              <div class="hm-step-number">04</div>
+              <h3 class="h5 mb-2" style="font-family:var(--hm-font-sans);font-weight:600;">Track or manage anytime</h3>
+              <p class="mb-0" style="font-size:14px;">Follow your booking status from Pending to Completed, view helper assignment, or cancel when plans shift.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits & Safety -->
+    <section class="hm-section hm-section--subtle" id="safety">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <div class="hm-eyebrow hm-eyebrow--warm">Safety and trust</div>
+            <h2 class="display-6 mb-3">Built for households that value clarity and care</h2>
+            <p class="mb-4">Welcoming someone into your home calls for clear expectations before the doorbell rings. HomeMaade keeps scope, verification, and emergency contacts explicit on every request.</p>
+            <div class="hm-notice">
+              <i class="bi bi-shield-exclamation"></i>
+              <div>
+                <strong>Important care boundary.</strong>
+                Childcare and elderly care requests require appropriate verification and pre-visit confirmation. HomeMaade provides non-medical household assistance only and is <strong>not a substitute for professional medical care, nursing, clinical supervision, or emergency services</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="row g-4">
+              <div class="col-sm-6">
+                <div class="hm-card h-100">
+                  <div class="hm-benefit-icon"><i class="bi bi-person-check"></i></div>
+                  <h3 class="h6 mb-2">Verified helper profiles</h3>
+                  <p class="mb-0" style="font-size:14px;">Government ID checks and reference verification are completed before helpers are assigned to family requests.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="hm-card h-100">
+                  <div class="hm-benefit-icon"><i class="bi bi-list-check"></i></div>
+                  <h3 class="h6 mb-2">Clear service scope</h3>
+                  <p class="mb-0" style="font-size:14px;">Every listing states what is included, what is outside scope, and helpful preparation notes ahead of arrival.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="hm-card h-100">
+                  <div class="hm-benefit-icon"><i class="bi bi-geo-alt"></i></div>
+                  <h3 class="h6 mb-2">Saved family addresses</h3>
+                  <p class="mb-0" style="font-size:14px;">Keep your home and parents’ address saved with landmarks and preferred instructions so repeat requests take seconds.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="hm-card h-100">
+                  <div class="hm-benefit-icon"><i class="bi bi-clock-history"></i></div>
+                  <h3 class="h6 mb-2">Transparent status history</h3>
+                  <p class="mb-0" style="font-size:14px;">Each booking ID carries a timestamped status timeline from submission through completion or cancellation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="hm-section hm-section--white" id="faq">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-start">
+          <div class="col-lg-4">
+            <div class="hm-eyebrow">Helpful answers</div>
+            <h2 class="display-6 mb-3">Common questions</h2>
+            <p class="mb-0">Quick answers before you request your first HomeMaade visit.</p>
+          </div>
+          <div class="col-lg-8">
+            <div class="accordion hm-faq" id="hmFaqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                    How do I request a household service?
+                  </button>
+                </h3>
+                <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#hmFaqAccordion">
+                  <div class="accordion-body">Browse services freely, choose your preferred category, and sign in or create a customer account to pick your date, time, duration, address, and instructions. Every request gets a trackable booking ID.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                    How are helpers verified?
+                  </button>
+                </h3>
+                <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#hmFaqAccordion">
+                  <div class="accordion-body">Every helper completes ID verification and reference checks before assignment. Childcare and elderly care requests receive an additional coordinator verification call before confirmation.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                    Do childcare and elderly care include medical nursing?
+                  </button>
+                </h3>
+                <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#hmFaqAccordion">
+                  <div class="accordion-body">No. HomeMaade provides non-medical household support only — such as supervision, companionship, meal serving, and light upkeep. It is not a substitute for professional medical care, nursing, or emergency services.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                    Can I cancel a booking if my plans change?
+                  </button>
+                </h3>
+                <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#hmFaqAccordion">
+                  <div class="accordion-body">Yes. Any booking in Pending or Confirmed status can be cancelled directly from your Dashboard, My bookings page, or Booking details page. For visits already in progress, call our support desk.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="hm-section">
+      <div class="container">
+        <div class="hm-card p-4 p-md-5" style="background-color:var(--hm-primary-soft);border-color:var(--hm-primary-border);">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <h2 class="display-6 mb-2" style="color:var(--hm-text);">Ready to arrange your next home visit?</h2>
+              <p class="mb-0" style="color:var(--hm-text-secondary);max-width:56ch;">Browse available services without an account, or create a free customer profile to save addresses and track bookings in one place.</p>
+            </div>
+            <div class="col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
+              <a href="services.html" class="btn btn-hm-primary btn-lg">Browse services</a>
+              <a href="register.html" id="hmLandingSecondaryCta" class="btn btn-hm-outline btn-lg">Create account</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="hm-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="hm-brand mb-3" href="index.html">
+            <svg class="hm-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#427A5F"/>
+              <path d="M7.5 16.2L16 9l8.5 7.2" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.5 15.6V23h11v-7.4" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14.2 23v-4.2a1.8 1.8 0 0 1 3.6 0V23" stroke="#FAF8F5" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>HomeMaade</span>
+          </a>
+          <p style="font-size:14px;max-width:34ch;">Home Assistance and Household Service Booking Platform for cleaning, cooking, childcare, and elderly care requests.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="hm-footer-heading">Services</div>
+          <ul class="hm-footer-links">
+            <li><a href="services.html?category=cleaning">Home Cleaning</a></li>
+            <li><a href="services.html?category=cooking">Cooking Assistance</a></li>
+            <li><a href="services.html?category=childcare">Childcare Assistance</a></li>
+            <li><a href="services.html?category=elderly">Elderly Care</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2" id="hmFooterRoleCol">
+          <div class="hm-footer-heading">Account</div>
+          <ul class="hm-footer-links">
+            <li><a href="login.html">Log in</a></li>
+            <li><a href="register.html">Create account</a></li>
+            <li><a href="services.html">Browse services</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="hm-footer-heading">Platform</div>
+          <ul class="hm-footer-links">
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#safety">Safety &amp; care notice</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="hm-footer-heading">Support</div>
+          <ul class="hm-footer-links">
+            <li style="font-size:14px;color:var(--hm-text-secondary);">7:00 AM – 8:30 PM</li>
+            <li class="hm-num" style="font-size:14px;color:var(--hm-text-secondary);">+91 80 4120 8900</li>
+            <li style="font-size:13px;color:var(--hm-text-muted);">care@homemaade.example</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hm-footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span id="hmYear">2026</span> HomeMaade. All rights reserved.</span>
+        <span>Non-medical household assistance only. Not a substitute for professional medical care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/js/config.js"></script>
+  <script src="../static/js/data.js"></script>
+  <script src="../static/js/api.js"></script>
+  <script src="../static/js/ui.js"></script>
+</body>
+</html>

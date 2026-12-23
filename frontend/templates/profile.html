@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Saved Addresses — HomeMaade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../static/css/styles.css" rel="stylesheet">
+  <script>document.documentElement.classList.add('hm-auth-checking');</script>
+</head>
+<body data-access="customer">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="hm-navbar">
+    <nav class="navbar navbar-expand-lg p-0" aria-label="Primary navigation">
+      <div class="container">
+        <a class="hm-brand" href="index.html">
+          <svg class="hm-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#427A5F"/>
+            <path d="M7.5 16.2L16 9l8.5 7.2" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.5 15.6V23h11v-7.4" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14.2 23v-4.2a1.8 1.8 0 0 1 3.6 0V23" stroke="#FAF8F5" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>HomeMaade</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hmNavMenu" aria-controls="hmNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="hmNavMenu">
+          <ul class="navbar-nav mx-lg-auto my-3 my-lg-0 gap-lg-1" id="hmNavLinks"></ul>
+          <div class="d-flex align-items-center gap-2" id="hmNavAuth"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hm-page-header">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <div id="profileAvatar" class="hm-avatar-initials" style="width:52px;height:52px;font-size:18px;border-radius:12px;">HM</div>
+          <div>
+            <h1 class="hm-page-title mb-1" id="profileHeaderName">Customer profile</h1>
+            <p class="mb-0" id="profileHeaderMeta">Manage personal contact information and saved household addresses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-4 py-md-5">
+      <div class="container hm-enter">
+        <div class="row g-4">
+          <!-- Profile & Password Column -->
+          <div class="col-lg-7 d-flex flex-column gap-4">
+            <div class="hm-card">
+              <h2 class="h4 mb-1">Personal &amp; household details</h2>
+              <p class="mb-4" style="font-size:14px;">These details prefill new service booking forms.</p>
+
+              <form id="profileForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="profName" class="form-label">Full name</label>
+                    <input type="text" class="form-control" id="profName" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="profEmail" class="form-label">Email address</label>
+                    <input type="email" class="form-control" id="profEmail" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="profPhone" class="form-label">Phone number</label>
+                    <input type="tel" class="form-control hm-num" id="profPhone" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="profLanguage" class="form-label">Preferred language</label>
+                    <select class="form-select" id="profLanguage">
+                      <option value="English">English</option>
+                      <option value="Hindi">Hindi</option>
+                      <option value="Kannada">Kannada</option>
+                      <option value="Tamil">Tamil</option>
+                      <option value="Telugu">Telugu</option>
+                      <option value="Malayalam">Malayalam</option>
+                      <option value="Marathi">Marathi</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="profEmergencyName" class="form-label">Emergency contact name</label>
+                    <input type="text" class="form-control" id="profEmergencyName" placeholder="Relative or neighbour">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="profEmergencyPhone" class="form-label">Emergency contact phone</label>
+                    <input type="tel" class="form-control hm-num" id="profEmergencyPhone" placeholder="+91 98450 00000">
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="profHouseholdSize" class="form-label">Household members</label>
+                    <input type="text" class="form-control" id="profHouseholdSize" placeholder="e.g., 3 adults, 1 child">
+                  </div>
+                  <div class="col-12">
+                    <label for="profDefaultInstructions" class="form-label">Default entry instructions</label>
+                    <textarea class="form-control" id="profDefaultInstructions" rows="2" placeholder="Intercom number, parking note, pet notice..."></textarea>
+                  </div>
+                  <div class="col-12 pt-2">
+                    <button type="submit" class="btn btn-hm-primary" id="saveProfileBtn">Save changes</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Saved Addresses -->
+            <div class="hm-card">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                  <h2 class="h4 mb-1">Saved addresses</h2>
+                  <p class="mb-0" style="font-size:14px;">Keep your home and family addresses ready for booking.</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-hm-primary" id="addAddressBtn">
+                  <i class="bi bi-plus-lg"></i><span>Add address</span>
+                </button>
+              </div>
+              <div class="row g-3" id="savedAddressesGrid">
+                <div class="col-md-6"><div class="hm-skeleton" style="height:170px;"></div></div>
+                <div class="col-md-6"><div class="hm-skeleton" style="height:170px;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security Column -->
+          <div class="col-lg-5 d-flex flex-column gap-4">
+            <div class="hm-card">
+              <h2 class="h4 mb-1">Change password</h2>
+              <p class="mb-4" style="font-size:14px;">Use at least 8 characters to keep your family account protected.</p>
+
+              <form id="passwordForm" novalidate>
+                <div class="mb-3">
+                  <label for="currentPassword" class="form-label">Current password</label>
+                  <input type="password" class="form-control" id="currentPassword" autocomplete="current-password" required>
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                  <label for="newPassword" class="form-label">New password</label>
+                  <input type="password" class="form-control" id="newPassword" autocomplete="new-password" required>
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                  <label for="confirmNewPassword" class="form-label">Confirm new password</label>
+                  <input type="password" class="form-control" id="confirmNewPassword" autocomplete="new-password" required>
+                  <div class="invalid-feedback"></div>
+                </div>
+                <button type="submit" class="btn btn-hm-outline" id="savePasswordBtn">Update password</button>
+              </form>
+            </div>
+
+            <div class="hm-card">
+              <h3 class="h6 mb-2">Account links</h3>
+              <div class="d-flex flex-column gap-2">
+                <a href="bookings.html" class="btn btn-hm-soft justify-content-start"><i class="bi bi-calendar2-check"></i><span>Review my bookings</span></a>
+                <a href="dashboard.html" class="btn btn-hm-outline justify-content-start"><i class="bi bi-grid"></i><span>Return to dashboard</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Address Modal -->
+  <div class="modal fade" id="addressModal" tabindex="-1" aria-labelledby="addressModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <form id="addressForm" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title" id="addressModalTitle">Add a new address</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="addrId">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label for="addrLabel" class="form-label">Label</label>
+                <input type="text" class="form-control" id="addrLabel" placeholder="Home, Parents Home" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-md-4">
+                <label for="addrRecipient" class="form-label">Contact person</label>
+                <input type="text" class="form-control" id="addrRecipient" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-md-4">
+                <label for="addrPhone" class="form-label">Phone number</label>
+                <input type="tel" class="form-control hm-num" id="addrPhone" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12">
+                <label for="addrLine1" class="form-label">Address line 1</label>
+                <input type="text" class="form-control" id="addrLine1" placeholder="Flat/House no., building, street" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12">
+                <label for="addrLine2" class="form-label">Locality / area <span class="text-muted fw-normal">(optional)</span></label>
+                <input type="text" class="form-control" id="addrLine2" placeholder="Neighbourhood or sector">
+              </div>
+              <div class="col-md-4">
+                <label for="addrCity" class="form-label">City</label>
+                <input type="text" class="form-control" id="addrCity" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-md-4">
+                <label for="addrState" class="form-label">State</label>
+                <input type="text" class="form-control" id="addrState" placeholder="Tamil Nadu">
+              </div>
+              <div class="col-md-4">
+                <label for="addrPincode" class="form-label">PIN code</label>
+                <input type="text" class="form-control hm-num" id="addrPincode" placeholder="600020" maxlength="6">
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12">
+                <label for="addrLandmark" class="form-label">Landmark <span class="text-muted fw-normal">(optional)</span></label>
+                <input type="text" class="form-control" id="addrLandmark" placeholder="Helpful directions for arrival">
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="addrIsDefault">
+                  <label class="form-check-label" for="addrIsDefault" style="font-size:14px;">Set as my default booking address</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-hm-outline" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-hm-primary" id="saveAddressBtn">Save address</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="hm-footer">
+    <div class="container">
+      <div class="hm-footer-bottom mt-0 pt-0 border-0 d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span id="hmYear">2026</span> HomeMaade.</span>
+        <span>Support: +91 80 4120 8900 · care@homemaade.example</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/js/config.js"></script>
+  <script src="../static/js/data.js"></script>
+  <script src="../static/js/api.js"></script>
+  <script src="../static/js/validators.js"></script>
+  <script src="../static/js/ui.js"></script>
+  <script src="../static/js/pages/profile.js"></script>
+</body>
+</html>

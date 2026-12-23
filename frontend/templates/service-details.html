@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Details &amp; Booking — HomeMaade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../static/css/styles.css" rel="stylesheet">
+</head>
+<body data-access="public">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="hm-navbar">
+    <nav class="navbar navbar-expand-lg p-0" aria-label="Primary navigation">
+      <div class="container">
+        <a class="hm-brand" href="index.html">
+          <svg class="hm-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#427A5F"/>
+            <path d="M7.5 16.2L16 9l8.5 7.2" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.5 15.6V23h11v-7.4" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14.2 23v-4.2a1.8 1.8 0 0 1 3.6 0V23" stroke="#FAF8F5" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>HomeMaade</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hmNavMenu" aria-controls="hmNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="hmNavMenu">
+          <ul class="navbar-nav mx-lg-auto my-3 my-lg-0 gap-lg-1" id="hmNavLinks">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#how-it-works">How it works</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#safety">Safety</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2" id="hmNavAuth"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="py-4 py-md-5">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="services.html">Services</a></li>
+          <li class="breadcrumb-item"><a href="services.html" id="breadcrumbCategory">Category</a></li>
+          <li class="breadcrumb-item active" aria-current="page" id="breadcrumbServiceName">Loading...</li>
+        </ol>
+      </nav>
+
+      <!-- Loading / Error State -->
+      <div id="serviceDetailState">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="hm-card p-0 overflow-hidden">
+              <div class="hm-skeleton" style="aspect-ratio:16/9;border-radius:0;"></div>
+              <div class="p-4">
+                <div class="hm-skeleton mb-2" style="height:28px;width:55%;"></div>
+                <div class="hm-skeleton mb-2" style="height:16px;width:90%;"></div>
+                <div class="hm-skeleton" style="height:16px;width:75%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="hm-card"><div class="hm-skeleton" style="height:420px;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loaded Layout -->
+      <div class="row g-4 d-none hm-enter" id="serviceDetailLayout">
+        <div class="col-lg-7" id="serviceDetailContent"></div>
+
+        <!-- Booking Form Column -->
+        <div class="col-lg-5">
+          <div class="hm-card hm-sticky-panel">
+            <div id="bookingCardBody">
+              <h2 class="h4 mb-1">Request a booking</h2>
+              <p class="mb-3" style="font-size:14px;">Submit your preferred date and instructions. Standard slots confirm promptly.</p>
+
+              <div id="bookingAlert" class="alert alert-danger d-none py-2 px-3" role="alert" style="font-size:14px;"></div>
+
+              <form id="bookingForm" novalidate>
+                <div class="mb-3">
+                  <label for="bookingServiceSelect" class="form-label">Selected service</label>
+                  <select id="bookingServiceSelect" class="form-select"></select>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-6">
+                    <label for="bookingName" class="form-label">Customer name</label>
+                    <input type="text" class="form-control" id="bookingName" name="customerName" placeholder="Full name" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="bookingPhone" class="form-label">Phone number</label>
+                    <input type="tel" class="form-control" id="bookingPhone" name="phone" placeholder="+91 98450 00000" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-6">
+                    <label for="bookingDate" class="form-label">Service date</label>
+                    <input type="date" class="form-control hm-num" id="bookingDate" name="date" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="bookingTime" class="form-label">Preferred time</label>
+                    <select class="form-select hm-num" id="bookingTime" name="time" required>
+                      <option value="">Select time</option>
+                      <option value="07:00">7:00 AM</option>
+                      <option value="08:00">8:00 AM</option>
+                      <option value="09:00" selected>9:00 AM</option>
+                      <option value="10:00">10:00 AM</option>
+                      <option value="11:00">11:00 AM</option>
+                      <option value="12:00">12:00 PM</option>
+                      <option value="14:00">2:00 PM</option>
+                      <option value="15:30">3:30 PM</option>
+                      <option value="16:30">4:30 PM</option>
+                      <option value="17:30">5:30 PM</option>
+                      <option value="18:30">6:30 PM</option>
+                    </select>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="bookingDuration" class="form-label">Duration</label>
+                  <select class="form-select hm-num" id="bookingDuration" name="duration" required></select>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="savedAddressSelect" class="form-label">Use a saved address</label>
+                  <select id="savedAddressSelect" class="form-select"></select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="bookingAddress" class="form-label">Service address</label>
+                  <textarea class="form-control" id="bookingAddress" name="address" rows="2" placeholder="Flat/House no., street, locality, city, PIN code" required></textarea>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="bookingInstructions" class="form-label">Special instructions <span class="text-muted fw-normal">(optional)</span></label>
+                  <textarea class="form-control" id="bookingInstructions" name="instructions" rows="2" placeholder="Gate entry code, dietary preferences, surfaces to avoid..."></textarea>
+                </div>
+
+                <!-- Dynamic Childcare / Elderly Care Fields -->
+                <div id="careExtraFields" class="d-none p-3 mb-3 rounded-3 border" style="background:var(--hm-warm-soft);border-color:var(--hm-warm-border)!important;">
+                  <div class="mb-3">
+                    <label for="careRequirementsInput" id="careRequirementLabel" class="form-label">Care requirements</label>
+                    <textarea class="form-control" id="careRequirementsInput" rows="2"></textarea>
+                  </div>
+                  <div class="mb-0">
+                    <label for="careEmergencyContact" class="form-label">Family emergency contact <span class="text-muted fw-normal">(recommended)</span></label>
+                    <input type="text" class="form-control" id="careEmergencyContact" placeholder="Name and phone number">
+                  </div>
+                </div>
+
+                <div id="careAcknowledgementWrap" class="d-none mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="careAcknowledgement">
+                    <label class="form-check-label" for="careAcknowledgement" style="font-size:13px;color:var(--hm-text-secondary);">
+                      I understand this care request requires verification prior to confirmation and provides non-medical household support only (not a substitute for professional medical care).
+                    </label>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                </div>
+
+                <!-- Estimate Box -->
+                <div class="d-flex align-items-center justify-content-between p-3 rounded-3 mb-3" style="background:var(--hm-surface-subtle);border:1px solid var(--hm-border);">
+                  <div>
+                    <div style="font-size:13px;font-weight:500;color:var(--hm-text);">Estimated charge</div>
+                    <div id="bookingEstimateNote" style="font-size:12px;color:var(--hm-text-muted);">Calculated by duration</div>
+                  </div>
+                  <div id="bookingEstimatedTotal" class="hm-num fw-semibold" style="font-size:22px;color:var(--hm-text);">₹0</div>
+                </div>
+
+                <button type="submit" class="btn btn-hm-primary w-100 btn-lg" id="bookingSubmitBtn">
+                  <span>Submit booking request</span>
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+                <p class="text-muted text-center mt-2 mb-0" style="font-size:12px;">No online payment is charged when submitting a request.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="hm-footer">
+    <div class="container">
+      <div class="hm-footer-bottom mt-0 pt-0 border-0 d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span id="hmYear">2026</span> HomeMaade.</span>
+        <span>Non-medical household assistance only. Not a substitute for professional medical care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/js/config.js"></script>
+  <script src="../static/js/data.js"></script>
+  <script src="../static/js/api.js"></script>
+  <script src="../static/js/validators.js"></script>
+  <script src="../static/js/ui.js"></script>
+  <script src="../static/js/pages/service-details.js"></script>
+</body>
+</html>

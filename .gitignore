@@ -4,3 +4,9 @@ __pycache__/
 *.pyc
 *.log
 .env
+
+# Python / Flask backend
+.venv/
+backend/.venv/
+backend/instance/*.db
+backend/.env
