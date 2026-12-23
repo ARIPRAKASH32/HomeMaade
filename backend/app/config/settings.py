@@ -84,3 +84,5 @@ def get_config(config_name: str | None = None) -> type[Config]:
         "testing": TestingConfig,
     }
     return mapping.get(name, DevelopmentConfig)
+
+# Backend module check #9
