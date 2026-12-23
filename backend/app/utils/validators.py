@@ -226,3 +226,5 @@ def normalize_status(value: Any) -> str:
         f"Status must be one of: {', '.join(ALLOWED_STATUSES)}.",
         {"status": "Unsupported booking status."},
     )
+
+# Backend PR check #28
