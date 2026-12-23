@@ -176,3 +176,5 @@ All endpoints return consistent JSON:
 ---
 
 > **Care Safety Note:** Childcare (`childcare`) and Elderly Care (`elderly`) services automatically return `requires_verification: true` and a non-medical care notice.
+
+<!-- Backend docs check #4 -->
