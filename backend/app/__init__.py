@@ -110,3 +110,5 @@ def create_app(config_name: str | None = None) -> Flask:
         return error_response("An unexpected server error occurred.", 500)
 
     return app
+
+# Backend module check #7
