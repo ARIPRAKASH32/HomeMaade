@@ -61,3 +61,5 @@ def get_admin_dashboard() -> dict:
         "completed_bookings": counts.get("Completed", 0),
         "cancelled_bookings": counts.get("Cancelled", 0),
     }
+
+# Backend PR check #23
