@@ -54,3 +54,5 @@ python -m unittest discover -s tests -v
 ## API Documentation
 
 See [API_DOCS.md](./API_DOCS.md) for full endpoint definitions, request/response JSON, authentication/CSRF headers, and error responses.
+
+<!-- Backend docs check #3 -->
