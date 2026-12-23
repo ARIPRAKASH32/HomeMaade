@@ -51,3 +51,5 @@ def update_profile():
 
     db.session.commit()
     return success_response({"user": user.to_dict()}, message="Profile updated successfully.")
+
+# Backend PR check #16
