@@ -7,3 +7,5 @@ from .service import Service  # noqa: E402
 from .booking import Booking  # noqa: E402
 
 __all__ = ["db", "User", "Service", "Booking"]
+
+# Backend module check #10
