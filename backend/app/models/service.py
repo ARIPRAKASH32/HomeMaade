@@ -57,3 +57,5 @@ class Service(db.Model):
             "verification_notice": notice,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }
+
+# Backend module check #12
