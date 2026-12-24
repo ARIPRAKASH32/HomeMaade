@@ -180,3 +180,5 @@ All endpoints return consistent JSON:
 <!-- Backend docs check #4 -->
 
 <!-- Backend PR docs check #4 -->
+
+<!-- Backend PR docs check #13 -->
